@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Time Tracker — Time Tracker for Freelancers</title>
+  <meta name="description" content="Time Tracker — Simple, beautiful time tracking for freelancers. Track hours, set rates, invoice clients, export reports." />
+  <style>
+    :root{
+      --bg:#f3f4f6; /* light gray background */
+      --card:#ffffff;
+      --muted:#6b7280;
+      --accent:#10b981; /* mint green */
+      --accent-2:#3b82f6; /* blue */
+      --glass: rgba(0,0,0,0.03);
+      --glass-2: rgba(0,0,0,0.02);
+      --radius:14px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:var(--bg); color:#111827}
+    a{color:var(--accent-2);text-decoration:none}
+    header{display:flex;align-items:center;justify-content:space-between;padding:20px 28px;background:var(--card);box-shadow:0 2px 6px rgba(0,0,0,0.1)}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;font-weight:700;color:white}
+    h1.title{font-size:22px;margin:0}
+    nav a{margin-left:18px;color:var(--muted);font-weight:600;cursor:pointer}
+
+    .container{max-width:1100px;margin:18px auto;padding:22px}
+
+    /* Hero card */
+    .hero{background:var(--card);padding:26px;border-radius:var(--radius);box-shadow:0 6px 22px rgba(0,0,0,0.05)}
+    .hero h2{margin:0 0 8px;font-size:20px}
+    .sub{color:var(--muted);margin-bottom:16px}
+    .feature-list{display:flex;gap:12px;flex-wrap:wrap}
+    .pill{background:var(--glass);padding:8px 12px;border-radius:999px;font-size:13px;color:var(--muted);cursor:pointer}
+
+    /* Card */
+    .card{background:var(--card);padding:18px;border-radius:16px;box-shadow:0 6px 16px rgba(0,0,0,0.05)}
+
+    /* Timer */
+    .timer-display{font-size:42px;font-weight:700;text-align:center;padding:18px;border-radius:12px;background:var(--glass);}
+    .controls{display:flex;gap:10px;justify-content:center;margin-top:12px}
+    button.btn{padding:10px 16px;border-radius:10px;border:none;font-weight:700;cursor:pointer}
+    .start{background:linear-gradient(90deg,#16a34a,#22c55e);color:white}
+    .stop{background:linear-gradient(90deg,#ef4444,#f97316);color:white}
+    .reset{background:linear-gradient(90deg,#3b82f6,#60a5fa);color:white}
+    .save{background: linear-gradient(90deg,#7c3aed,#a78bfa);color:white}
+
+    .fields{display:flex;gap:10px;align-items:center;justify-content:center;margin-top:12px}
+    input[type=number], input[type=text], select{padding:10px;border-radius:8px;border:1px solid rgba(0,0,0,0.1);background:transparent;color:inherit;width:140px}
+    label{color:var(--muted);font-size:13px}
+
+    .summary{display:flex;gap:12px;justify-content:space-between;margin-top:14px;padding:12px;border-radius:10px;background:var(--glass-2)}
+    .summary div{flex:1;text-align:center}
+    .summary strong{display:block;font-size:18px}
+    .small{color:var(--muted);font-size:13px}
+
+    .sessions{margin-top:16px;max-height:220px;overflow:auto;padding-right:6px}
+    .session{display:flex;justify-content:space-between;padding:10px;border-radius:10px;margin-bottom:8px;background:var(--glass)}
+    .session .meta{color:var(--muted);font-size:13px}
+
+    /* Sections */
+    .section{margin-top:40px}
+    .features-container, .pricing-container{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
+    .feature-card, .plan-card{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,0.05)}
+    .plan-card.featured{border:2px solid var(--accent)}
+
+    footer{color:var(--muted);text-align:center;margin-top:28px;padding-bottom:40px}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">TT</div>
+      <div>
+        <h1 class="title">Time Tracker</h1>
+        <div style="font-size:12px;color:var(--muted)">Time tracking built for freelancers</div>
+      </div>
+    </div>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#demo">Try Demo</a>
+      <a href="#pricing">Pricing</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <h2>Track time. Know earnings. Invoice faster.</h2>
+      <div class="sub">Time Tracker makes it effortless to track billable hours, set client rates, and export professional reports — all from a beautiful, simple UI.</div>
+
+      <div class="feature-list">
+        <div class="pill">Start / Stop Timer</div>
+        <div class="pill">Hourly rate & live earnings</div>
+        <div class="pill">Save sessions to local device</div>
+        <div class="pill">Export CSV</div>
+        <div class="pill">Lightweight & fast</div>
+      </div>
+
+      <div style="margin-top:18px;display:flex;gap:8px;align-items:center">
+        <a href="#demo" class="pill">Try Demo</a>
+        <a href="#pricing" class="pill">See Pricing</a>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="section">
+      <h2>🚀 Features</h2>
+      <div class="features-container">
+        <div class="feature-card">
+          <h3>⏱️ Smart Time Tracking</h3>
+          <p>Start, pause, and reset timers effortlessly to track your work hours accurately.</p>
+        </div>
+        <div class="feature-card">
+          <h3>💰 Instant Earnings</h3>
+          <p>Enter your hourly rate and let the app calculate your total pay in real time.</p>
+        </div>
+        <div class="feature-card">
+          <h3>📊 Session History</h3>
+          <p>Automatically saves all your sessions — never lose track of your progress.</p>
+        </div>
+        <div class="feature-card">
+          <h3>📥 Export as CSV</h3>
+          <p>Download your sessions and share them directly with clients for invoicing.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Try Demo / Timer App Section -->
+    <section id="demo" class="section card">
+      <h3 style="margin:0 0 6px">Live Time Tracker</h3>
+      <div class="timer-display" id="display">00:00:00</div>
+
+      <div class="controls">
+        <button class="btn start" id="startBtn">Start</button>
+        <button class="btn stop" id="stopBtn">Stop</button>
+        <button class="btn reset" id="resetBtn">Reset</button>
+        <button class="btn save" id="saveBtn">Save Session</button>
+      </div>
+
+      <div class="fields">
+        <div>
+          <label>Client / Project</label><br>
+          <input type="text" id="project" placeholder="Client name or project" />
+        </div>
+        <div>
+          <label>Hourly Rate (₹)</label><br>
+          <input type="number" id="rate" value="500" min="0" />
+        </div>
+        <div>
+          <label>Round to</label><br>
+          <select id="roundOpt">
+            <option value="0">Exact</option>
+            <option value="15">15 min</option>
+            <option value="30">30 min</option>
+            <option value="60">1 hr</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="summary">
+        <div>
+          <span class="small">Total Hours</span>
+          <strong id="hoursWorked">0.00</strong>
+        </div>
+        <div>
+          <span class="small">Amount (₹)</span>
+          <strong id="amount">0.00</strong>
+        </div>
+        <div>
+          <span class="small">Session Count</span>
+          <strong id="count">0</strong>
+        </div>
+      </div>
+
+      <div class="sessions" id="sessions"></div>
+
+      <div style="display:flex;gap:10px;margin-top:12px;justify-content:flex-end">
+        <button class="pill" id="exportBtn">Export CSV</button>
+        <button class="pill" id="clearBtn">Clear All</button>
+      </div>
+    </section>
+
+   <section id="pricing" class="section">
+  <h2>💵 Pricing Plans</h2>
+  <div class="pricing-container">
+    <div class="plan-card">
+      <h3>Basic</h3>
+      <p>Perfect for beginners</p>
+      <ul>
+        <li>1 Project</li>
+        <li>Basic Time Tracking</li>
+        <li>Export to CSV</li>
+      </ul>
+      <button class="btn" onclick="choosePlan('Free')">Get Started</button>
+    </div>
+
+    <div class="plan-card featured">
+      <h3>Pro</h3>
+      <p>For growing freelancers</p>
+      <h4>Free ✅</h4> <!-- ✅ Changed here -->
+      <ul>
+        <li>Unlimited Projects</li>
+        <li>Cloud Sync</li>
+        <li>Invoice & Reports</li>
+        <li>Multi-Device</li>
+      </ul>
+      <button class="btn start" onclick="window.location.href='pro-signin.html'">Get Started</button>
+    </div>
+  </div>
+</section>
+
+
+    <script>
+      function choosePlan(plan){
+        if(plan==='Free'){
+          alert('You chose the Free plan! You can start using the demo app immediately.');
+          document.getElementById('rate').value = 500;
+          document.getElementById('project').value = 'Free Plan Project';
+          document.getElementById('display').textContent = '00:00:00';
+        } else if(plan==='Pro'){
+          alert('You chose the Pro plan! Please sign up for Pro to access unlimited projects and cloud sync.');
+        }
+      }
+    </script>
+  </main>
+
+  <!-- Timer Script -->
+  <script>
+    // Timer logic
+    let startTime=null,timerInterval=null,elapsed=0;
+    const display=document.getElementById('display');
+    const startBtn=document.getElementById('startBtn');
+    const stopBtn=document.getElementById('stopBtn');
+    const resetBtn=document.getElementById('resetBtn');
+    const saveBtn=document.getElementById('saveBtn');
+    const rateInput=document.getElementById('rate');
+    const projectInput=document.getElementById('project');
+    const hoursEl=document.getElementById('hoursWorked');
+    const amountEl=document.getElementById('amount');
+    const sessionsEl=document.getElementById('sessions');
+    const countEl=document.getElementById('count');
+    const exportBtn=document.getElementById('exportBtn');
+    const clearBtn=document.getElementById('clearBtn');
+    const roundOpt=document.getElementById('roundOpt');
+
+    function loadSessions(){const raw=localStorage.getItem('tt-sessions');return raw?JSON.parse(raw):[];}
+    function saveSessions(list){localStorage.setItem('tt-sessions',JSON.stringify(list));}
+    function formatTime(ms){const s=Math.floor(ms/1000);const hrs=Math.floor(s/3600);const mins=Math.floor((s%3600)/60);const secs=s%60;return `${String(hrs).padStart(2,'0')}:${String(mins).padStart(2,'0')}:${String(secs).padStart(2,'0')}`;}
+    function msToHours(ms){return ms/3600000;}
+    function renderSummary(){const hrs=msToHours(elapsed);const rate=parseFloat(rateInput.value)||0;const amount=hrs*rate;hoursEl.textContent=hrs.toFixed(2);amountEl.textContent=amount.toFixed(2);const sessions=loadSessions();countEl.textContent=sessions.length;}
+    function renderSessions(){const sessions=loadSessions();sessionsEl.innerHTML='';sessions.slice().reverse().forEach(s=>{const div=document.createElement('div');div.className='session';div.innerHTML=`<div><div style="font-weight:700">${escapeHtml(s.project||'No project')}</div><div class="meta">${new Date(s.start).toLocaleString()} — ${formatTime(s.duration)}</div></div><div style="text-align:right"><div style="font-weight:800">₹${(s.amount||0).toFixed(2)}</div><div class="meta">${s.hours.toFixed(2)} hrs</div></div>`;sessionsEl.appendChild(div);});}
+    function escapeHtml(str){return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+    function tick(){elapsed=Date.now()-startTime;display.textContent=formatTime(elapsed);renderSummary();}
+
+    startBtn.addEventListener('click',()=>{if(timerInterval)return;startTime=Date.now()-elapsed;timerInterval=setInterval(tick,200);startBtn.disabled=true;});
+    stopBtn.addEventListener('click',()=>{if(!timerInterval)return;clearInterval(timerInterval);timerInterval=null;elapsed=Date.now()-startTime;startBtn.disabled=false;renderSummary();});
+    resetBtn.addEventListener('click',()=>{clearInterval(timerInterval);timerInterval=null;startTime=null;elapsed=0;display.textContent='00:00:00';startBtn.disabled=false;renderSummary();});
+    function roundElapsed(ms){const opt=parseInt(roundOpt.value,10);if(opt<=0)return ms;const minutes=Math.ceil(ms/60000);const rounded=Math.ceil(minutes/opt)*opt;return rounded*60000;}
+    saveBtn.addEventListener('click',()=>{if(elapsed<=0)return alert('No time recorded to save.');const project=projectInput.value.trim();const rate=parseFloat(rateInput.value)||0;const durMs=roundElapsed(elapsed);const hours=msToHours(durMs);const amount=hours*rate;const sessions=loadSessions();sessions.push({id:Date.now(),project:project,start:Date.now()-elapsed,duration:durMs,hours:hours,rate:rate,amount:amount});saveSessions(sessions);resetBtn.click();renderSessions();renderSummary();});
+    exportBtn.addEventListener('click',()=>{const sessions=loadSessions();if(!sessions.length)return alert('No sessions to export');const header=['id','project','start','duration_hh:mm:ss','hours','rate','amount'];const rows=sessions.map(s=>[s.id,`"${(s.project||'').replace(/"/g,'""')}"`,new Date(s.start).toISOString(),formatTime(s.duration),s.hours.toFixed(2),s.rate.toFixed(2),s.amount.toFixed(2)].join(','));const csv=[header.join(','),...rows].join('\n');const blob=new Blob([csv],{type:'text/csv'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='time_tracker_sessions.csv';a.click();URL.revokeObjectURL(url);});
+    clearBtn.addEventListener('click',()=>{if(confirm('Clear all saved sessions?')){localStorage.removeItem('tt-sessions');renderSessions();renderSummary();}});
+
+    renderSessions();renderSummary();
+    window.addEventListener('keydown',(e)=>{if(e.code==='Space'){e.preventDefault();if(timerInterval)stopBtn.click();else startBtn.click();}});
+  </script>
+
+  <!-- Firebase Script -->
+  <script type="module">
+    // Import Firebase
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-analytics.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCwuhEmWDxrVlbTYmww4FxnCCq2UUkv97I",
+      authDomain: "time-tracker-1befe.firebaseapp.com",
+      projectId: "time-tracker-1befe",
+      storageBucket: "time-tracker-1befe.firebasestorage.app",
+      messagingSenderId: "287394427479",
+      appId: "1:287394427479:web:51f82a501426c90525a912",
+      measurementId: "G-ZGCDNK2FCP"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const analytics = getAnalytics(app);
+  </script>
+
+</body>
+</html>

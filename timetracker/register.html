@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Signup - Time Tracker</title>
+<style>
+body { font-family: Arial; background:#eef3ff; }
+.container {
+    width:340px;background:white;padding:25px;margin:100px auto;
+    border-radius:10px;box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+input,button {
+    width:100%;padding:12px;margin:8px 0;
+    border-radius:6px;border:1px solid #ccc;
+}
+button { background:#0066ff;color:white;font-size:16px;cursor:pointer; }
+button:hover { background:#0050cc; }
+</style>
+</head>
+<body>
+
+<div class="container">
+<h2>Create Account</h2>
+
+<input type="text" id="fullname" placeholder="Enter Name" required>
+<input type="email" id="email" placeholder="Enter Email" required>
+<input type="password" id="password" placeholder="Enter Password" required>
+
+<button onclick="signup()">Sign Up</button>
+</div>
+
+<script>
+function signup() {
+    const fullname = document.getElementById("fullname").value;
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+
+    if (!fullname || !email || !password) {
+        alert("All fields required!");
+        return;
+    }
+
+    let xhr = new XMLHttpRequest();
+    xhr.open("POST", "register.php", true);
+    xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+    xhr.onload = function() {
+        if (this.responseText.trim() === "success") {
+            alert("Account Created ✅ Please Login");
+            window.location.href = "pro-signin.html";
+        } else {
+            alert("Signup Failed ❌ Maybe email already used!");
+        }
+    };
+    xhr.send("fullname=" + fullname + "&email=" + email + "&password=" + password);
+}
+</script>
+
+</body>
+</html>
